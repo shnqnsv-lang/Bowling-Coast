@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bowling Coast</title>
+  <meta name="description" content="Registro diario con puntos y recompensas">
+  <meta name="theme-color" content="#07162b">
+
+  <!-- iPhone: comportarse como app al añadir a la pantalla de inicio -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bowling Coast">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-emoji" id="brandEmoji" aria-hidden="true">🎳</span>
+        <div>
+          <h1 id="brandName">Strike Zone</h1>
+          <p id="brandTag"></p>
+        </div>
+      </div>
+      <div class="chip" title="Tus puntos disponibles">
+        <b id="hdrBal">0</b><small id="hdrCur">pts</small>
+      </div>
+    </header>
+
+    <div id="ios" class="banner" hidden>
+      <span>📲 Instala la app: pulsa <b>Compartir</b> (cuadrado con flecha ↑) y luego <b>Añadir a pantalla de inicio</b>.</span>
+      <button data-do="dismissIos" aria-label="Cerrar aviso">✕</button>
+    </div>
+
+    <main id="view" aria-live="polite"></main>
+  </div>
+
+  <nav class="nav" aria-label="Secciones">
+    <button class="tab" data-view="today"><span>🏠</span><small>Hoy</small></button>
+    <button class="tab" data-view="rewards"><span>🎁</span><small>Premios</small></button>
+    <button class="tab" data-view="history"><span>📊</span><small>Historial</small></button>
+    <button class="tab" data-view="settings"><span>⚙️</span><small>Ajustes</small></button>
+  </nav>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="toast" role="status"></div>
+  <div id="modal" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
